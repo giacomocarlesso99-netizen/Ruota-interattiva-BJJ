@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruota del grappling</title>
-<meta name="claude:search" content="Ruota della fortuna interattiva per l'allenamento di grappling no-gi e wrestling. Si gira la ruota e il risultato è la tecnica o l'obiettivo da seguire. Ha tre ruote pronte, un editor per creare le proprie e la cronologia dei giri. Grafica da materassina, gialla e blu. Altri nomi: spin the wheel BJJ, ruota BJJ, random technique picker.">
+<meta name="claude:search" content="Ruota della fortuna interattiva per l'allenamento di grappling no-gi e wrestling. Si gira la ruota e il risultato è la tecnica o l'obiettivo su cui lavorare. Ha tre ruote pronte, un editor per creare le proprie e la cronologia dei giri. Grafica da materassina, gialla e blu. Altri nomi: spin the wheel BJJ, ruota BJJ, random technique picker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffc933,#0f2f6e);--ink:light-dark(#17130e,#ffffff);--panel:light-dark(#ffffff,#0a2150);--line:light-dark(#17130e33,#ffffff3d);--act:light-dark(#1550b5,#ffc933);--on:light-dark(#ffffff,#17130e);--ring:light-dark(#1550b5,#ffc933)}
@@ -80,7 +80,7 @@ option{background:var(--panel);color:var(--ink)}
 <div><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="snd"> Suoni</label><label for="dur" style="display:block;margin-top:12px">Durata del giro: <b id="durv"></b></label><input type="range" id="dur" min="2" max="20" step="1" style="width:min(100%,340px);accent-color:var(--act)"></div>
 </div></section>
 
-<dialog id="res" aria-labelledby="rn"><span id="rc"></span><h2 id="rn"></h2><p id="rr"></p>
+<dialog id="res" aria-labelledby="rn"><span id="rc"></span><h2 id="rn"></h2><p id="rr">Leva avanzata</p>
 <div class="row"><button id="again" class="go">Rigira</button><button id="drop">Togli dalla ruota</button></div>
 <div class="row"><button id="rx">Chiudi</button></div></dialog>
 
@@ -96,72 +96,72 @@ const CAT={
  sub:['Finalizzazioni','#d62839',W],gambe:['Leve alle gambe',INK,W],lotta:['Lotta in piedi','#1550b5',W],pos:['Posizione',W,INK],
  punti:['Punti','#ff8f1f',INK],combo:['Combo e jolly','#0c7a72',W],
  att:['Attacchi alle gambe','#1550b5',W],corpo:['Upper body','#d62839',W],terra:['Lotta a terra',W,INK],dif:['Difesa',INK,W]};
-// voce: [nome, regola, categoria, leva avanzata]
+// voce: [nome, categoria, leva avanzata, numero di spicchi]
 const PRE={
 g15:{name:'Grappling 15',kind:'g',items:[
- ['Solo strangolamenti','Vale qualsiasi strangolamento, da ogni posizione.','sub'],
- ['Wrestle up','Parti dalla guardia, risali e finisci sopra.','lotta'],
- ['Armbar','Da qualsiasi posizione, sopra o sotto.','sub'],
- ['Min 10 punti','Arriva a 10 punti. La finalizzazione non conta.','punti'],
- ['Ankle lock','Vale solo lo straight ankle lock.','gambe'],
- ['Passa la guardia','Passa e stabilizza per 3 secondi.','pos'],
- ['Kimura o americana','Solo leve alla spalla, da ogni posizione.','sub'],
- ['Solo takedown','Si riparte in piedi dopo ogni atterramento.','lotta'],
- ['Triangolo','Con le gambe o con le braccia.','sub'],
- ['Solo sweep','Ribalta e tieni la posizione sopra per 3 secondi.','pos'],
- ['Solo dalla schiena','Prendi la schiena, poi finalizza da lì.','sub'],
- ['Min 15 punti','Arriva a 15 punti.','punti'],
- ['Monta o schiena','Raggiungi una delle due e tieni 3 secondi.','pos'],
- ['Knee bar o ankle lock','Vale una delle due leve.','gambe',1],
- ['Scelta del compagno','Il tuo obiettivo lo decide lui.','combo']]},
+ ['Solo strangolamenti','sub'],
+ ['Wrestle up','lotta'],
+ ['Triangolo + armbar','sub',0,2],
+ ['Min 10 punti','punti'],
+ ['Ankle lock','gambe'],
+ ['Kimura o americana','sub'],
+ ['Passa la guardia','pos'],
+ ['Solo dalla schiena','sub'],
+ ['Solo takedown','lotta'],
+ ['Solo sweep','pos'],
+ ['Min 15 punti','punti'],
+ ['Monta o schiena','pos'],
+ ['Knee bar o ankle lock','gambe',1],
+ ['Scelta del compagno','combo']]},
 g20:{name:'Grappling 20',kind:'g',items:[
- ['Ghigliottina','In piedi o dalla guardia, con o senza braccio.','sub'],
- ['Single leg','Vale solo il takedown da single leg.','lotta'],
- ['Darce o anaconda','Cerca il front headlock e chiudi.','sub'],
- ['Solo half guard','Si parte in half guard: sotto ribalta, sopra passa.','pos'],
- ['Knee bar','Da sopra, da sotto o in transizione.','gambe',1],
- ['Primo a segnare','Chi fa punti per primo vince, poi si riparte.','punti'],
- ['Rear naked choke','Prendi la schiena e chiudi solo con questo.','sub'],
- ['Body lock','Takedown o passaggio, sempre con il body lock.','lotta'],
- ['Omoplata','Vale la finalizzazione o lo sweep da omoplata.','sub'],
- ['Solo butterfly','Si parte in butterfly: sotto ribalta, sopra passa.','pos'],
- ['Toe hold','Applicalo piano e molla subito al tap.','gambe',1],
- ['Min 10 punti','Arriva a 10 punti. La finalizzazione non conta.','punti'],
- ['Arm triangle','Triangolo di braccia, dalla monta o di lato.','sub'],
- ['Wrestle up','Parti dalla guardia, risali e finisci sopra.','lotta'],
- ['Sweep + finalizzazione','Prima ribalta, poi finalizza da sopra.','combo'],
- ['Sotto la monta','Parti sotto la monta: esci o ribalta.','pos'],
- ['Ankle lock','Vale solo lo straight ankle lock.','gambe'],
- ['Min 15 punti','Arriva a 15 punti.','punti'],
- ['Takedown + passaggio','Atterra, passa e stabilizza per 3 secondi.','combo'],
- ['Schiena già presa','Parti dalla schiena: uno finalizza, l’altro esce.','pos']]},
-w16:{name:'Wrestling 16',kind:'w',items:[
- ['Single leg','Vale solo il takedown da single leg.','att'],
- ['Snap down','Porta giù la testa e vai alle spalle.','corpo'],
- ['Gut wrench','Si parte a terra: ruota l’avversario ed esponi la schiena.','terra'],
- ['Double leg','Vale solo il takedown da double leg.','att'],
- ['Solo upper body','Stile greco-romana: niente prese alle gambe.','corpo'],
- ['Min 4 punti','Vince chi arriva per primo a 4.','punti'],
- ['High crotch','Entra in high crotch e chiudi come vuoi.','att'],
- ['Arm drag','Il takedown deve nascere da un arm drag.','corpo'],
- ['Sprawl e contrattacco','Segna solo dopo aver difeso un attacco.','dif'],
- ['Duck under','Passa sotto il braccio e prendi la schiena.','corpo'],
- ['Leg lace','Si parte a terra: chiudi le caviglie e ruota.','terra'],
- ['Ankle pick','Vale solo il takedown da ankle pick.','att'],
- ['Superiorità tecnica','Vince chi va a +10 punti.','punti'],
- ['Rialzati da sotto','Parti sotto: torna in piedi o ribalta.','dif'],
- ['Fireman’s carry','Vale solo il takedown da fireman’s carry.','att'],
- ['Due takedown diversi','Servono due atterramenti con tecniche diverse.','combo']]}};
+ ['Ghigliottina','sub'],
+ ['Single leg','lotta'],
+ ['Darce o anaconda','sub'],
+ ['Solo half guard','pos'],
+ ['Knee bar','gambe',1],
+ ['Primo a segnare','punti'],
+ ['Rear naked choke','sub'],
+ ['Body lock','lotta'],
+ ['Omoplata','sub'],
+ ['Solo butterfly','pos'],
+ ['Toe hold','gambe',1],
+ ['Min 10 punti','punti'],
+ ['Arm triangle','sub'],
+ ['Wrestle up','lotta'],
+ ['Sweep + finalizzazione','combo'],
+ ['Sotto la monta','pos'],
+ ['Ankle lock','gambe'],
+ ['Min 15 punti','punti'],
+ ['Takedown + passaggio','combo'],
+ ['Schiena già presa','pos']]},
+w16:{name:'Wrestling 12',kind:'w',items:[
+ ['Single leg + double leg','att',0,2],
+ ['Snap down + ankle pick','corpo'],
+ ['Min 4 punti','punti'],
+ ['Sprawl e contrattacco','dif'],
+ ['High crotch + fireman’s carry','att'],
+ ['Arm drag + duck under','corpo'],
+ ['Leg lace','terra'],
+ ['Rialzati da sotto','dif'],
+ ['Superiorità tecnica','punti'],
+ ['Solo upper body','corpo'],
+ ['Due takedown diversi','combo']]}};
 let seq=0;const uid=()=>Date.now().toString(36)+(seq++).toString(36);
-const mk=k=>({id:k,name:PRE[k].name,kind:PRE[k].kind,adv:true,items:PRE[k].items.map(([n,r,c,x],i)=>({id:k+i,n,r,c,x:!!x,on:true}))});
+const mk=k=>({id:k,name:PRE[k].name,kind:PRE[k].kind,adv:true,items:PRE[k].items.map(([n,c,x,q=1],i)=>({id:k+i,n,c,x:!!x,q,on:true}))});
 let S={cur:'g15',w:[],hist:[],snd:true,dur:10};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.w))S={...S,...o}}catch{}
+// chi ha una ruota pronta di una versione precedente, mai modificata, riceve quella nuova; quelle modificate restano com'erano
+const OLD={g15:['Grappling 15','Solo strangolamenti|Wrestle up|Armbar|Min 10 punti|Ankle lock|Passa la guardia|Kimura o americana|Solo takedown|Triangolo|Solo sweep|Solo dalla schiena|Min 15 punti|Monta o schiena|Knee bar o ankle lock|Scelta del compagno'],
+ w16:['Wrestling 16','Single leg|Snap down|Gut wrench|Double leg|Solo upper body|Min 4 punti|High crotch|Arm drag|Sprawl e contrattacco|Duck under|Leg lace|Ankle pick|Superiorità tecnica|Rialzati da sotto|Fireman’s carry|Due takedown diversi']};
+S.w=S.w.map(w=>{const o=OLD[w.id];if(!o||!w.items.every(i=>i.on&&(i.q||1)===1)||w.items.map(i=>i.n).join('|')!==o[1])return w;
+ const m=mk(w.id);if(w.name!==o[0])m.name=w.name;m.adv=w.adv;return m});
 for(const k of Object.keys(PRE).reverse())if(!S.w.some(w=>w.id===k))S.w.unshift(mk(k));
-// ruote salvate con la versione precedente: via il vecchio riferimento ai round
-for(const w of S.w)for(const i of w.items)i.r=i.r.replace(' Meglio un round più lungo.','');delete S.min;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const cur=()=>S.w.find(w=>w.id===S.cur)||S.w[0];
-const live=w=>w.items.filter(i=>i.on&&(w.adv||!i.x));
+const qty=i=>Math.min(4,Math.max(1,i.q|0));
+// spicchi in gioco: le ripetizioni di una voce vengono distanziate sulla ruota
+const live=w=>{const a=w.items.filter(i=>i.on&&(w.adv||!i.x)),n=a.length;
+ return a.flatMap((x,p)=>Array.from({length:qty(x)},(_,k)=>({x,p:k?(p+k*n/qty(x))%n+.5:p}))).sort((u,v)=>u.p-v.p).map(o=>o.x)};
 const cat=c=>CAT[c]||CAT.combo;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const sv=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
@@ -193,16 +193,16 @@ function render(){
  $('tabs').replaceChildren(...S.w.map(x=>{const b=el('button',{textContent:x.name,disabled:busy});b.setAttribute('aria-pressed',x===w);b.onclick=()=>{S.cur=x.id;R=0;save();render()};return b}));
  draw();
  $('hub').disabled=$('spin').disabled=busy||!ok;
- $('info').textContent=ok?`${it.length} voci in gioco, tutte con la stessa probabilità`:'Servono almeno 2 voci attive per girare';
+ $('info').textContent=ok?`${it.length} spicchi in gioco, tutti con la stessa probabilità`:'Servono almeno 2 spicchi attivi per girare';
  $('wname').textContent='Voci di '+w.name;
  $('reset').textContent=PRE[w.id]?'Ripristina originale':'Elimina ruota';
  $('advL').hidden=!w.items.some(i=>i.x);$('advL').style.display=$('advL').hidden?'none':'';$('adv').checked=w.adv;
  $('list').replaceChildren(...w.items.map(i=>{
   const c=el('input',{type:'checkbox',checked:i.on,id:'on-'+i.id});c.setAttribute('aria-label','In gioco: '+i.n);
-  c.onchange=()=>{if(c.checked&&live(w).length>=MAX){c.checked=false;return toast('Massimo '+MAX+' voci attive')}i.on=c.checked;save();render();$('on-'+i.id)?.focus()};
+  c.onchange=()=>{if(c.checked&&live(w).length+qty(i)>MAX){c.checked=false;return toast('Massimo '+MAX+' spicchi sulla ruota')}i.on=c.checked;save();render();$('on-'+i.id)?.focus()};
   const sw=el('i');sw.style.background=cat(i.c)[1];
   const e=el('button',{textContent:'Modifica'});e.setAttribute('aria-label','Modifica '+i.n);e.onclick=()=>openItem(i.id);
-  return el('li',{},c,sw,el('div',{className:'t'+(i.on&&(w.adv||!i.x)?'':' off')},el('b',{textContent:i.n}),el('small',{textContent:i.r+(i.x?' Leva avanzata.':'')})),e)}));
+  return el('li',{},c,sw,el('div',{className:'t'+(i.on&&(w.adv||!i.x)?'':' off')},el('b',{textContent:i.n}),el('small',{textContent:[i.x&&'Leva avanzata',qty(i)>1&&qty(i)+' spicchi'].filter(Boolean).join(', ')})),e)}));
  $('hist').replaceChildren(...(S.hist.length?S.hist.map(h=>el('li',{textContent:`${h.n} (${h.w}, ${h.t})`})):[el('li',{textContent:'Ancora nessun giro',style:'list-style:none;margin-left:-1.4em'})]));
  $('clr').hidden=!S.hist.length;$('snd').checked=S.snd;$('dur').value=S.dur;$('durv').textContent=S.dur+' secondi';
  for(const b of document.querySelectorAll('#edit button,#edit input'))b.disabled=busy}
@@ -230,8 +230,8 @@ function spin(dir=1){
 function done(w,x){
  last=x.id;S.hist.unshift({n:x.n,w:w.name,t:new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})});S.hist.length=Math.min(10,S.hist.length);save();render();
  const c=cat(x.c);$('rc').textContent=c[0];$('rc').style.cssText=`background:${c[1]};color:${c[2]};border:1px solid var(--line)`;
- $('rn').textContent=x.n;$('rr').textContent=x.r+(x.x?' Leva avanzata: solo tra esperti.':'');
- $('drop').disabled=live(w).length<=2;beep(660,.18,.12);beep(990,.35,.12,.14);
+ $('rn').textContent=x.n;$('rr').hidden=!x.x;
+ $('drop').disabled=live(w).length-qty(x)<2;beep(660,.18,.12);beep(990,.35,.12,.14);
  $('res').showModal()}
 $('hub').onclick=$('spin').onclick=()=>spin();
 let sx=null;
@@ -252,31 +252,33 @@ let mode=null;
 const field=(l,e)=>el('label',{className:'f'},l,e);
 function dialog(m,title,fields,del){mode=m;$('dt').textContent=title;$('err').textContent='';$('fields').replaceChildren(...fields);$('del').hidden=!del;$('dlg').showModal()}
 function openItem(id){
- const w=cur(),i=w.items.find(i=>i.id===id)||{n:'',r:'',c:w.kind==='w'?'att':'sub',x:false};
+ const w=cur(),i=w.items.find(i=>i.id===id)||{n:'',c:w.kind==='w'?'att':'sub',x:false,q:1};
+ const q=el('select',{id:'fq'});for(let k=1;k<5;k++)q.append(el('option',{value:k,textContent:k===1?'1 spicchio':k+' spicchi'}));q.value=qty(i);
  const s=el('select',{id:'fc'});for(const k in CAT)s.append(el('option',{value:k,textContent:CAT[k][0]}));s.value=CAT[i.c]?i.c:'combo';
- dialog({t:'item',id},id?'Modifica voce':'Nuova voce',[field('Nome',el('input',{id:'fn',value:i.n,maxLength:40,autocomplete:'off'})),field('Regola (facoltativa)',el('input',{id:'fr',value:i.r,maxLength:140,autocomplete:'off'})),field('Categoria e colore',s),el('label',{className:'chk'},el('input',{type:'checkbox',id:'fx',checked:i.x}),'Leva avanzata')],!!id)}
+ dialog({t:'item',id},id?'Modifica voce':'Nuova voce',[field('Nome',el('input',{id:'fn',value:i.n,maxLength:40,autocomplete:'off'})),field('Categoria e colore',s),field('Quante volte compare sulla ruota',q),el('label',{className:'chk'},el('input',{type:'checkbox',id:'fx',checked:i.x}),'Leva avanzata')],!!id)}
 const openName=(t,v)=>dialog({t},t==='new'?'Nuova ruota':'Rinomina ruota',[field('Nome della ruota',el('input',{id:'fn',value:v,maxLength:30,autocomplete:'off'}))]);
-const openImp=()=>dialog({t:'imp'},'Incolla lista',[field('Nome della ruota',el('input',{id:'fn',value:'Ruota importata',maxLength:30,autocomplete:'off'})),field('Una voce per riga: nome | regola',el('textarea',{id:'fl',rows:8,placeholder:'Armbar | Da qualsiasi posizione\nSolo sweep'}))]);
+const openImp=()=>dialog({t:'imp'},'Incolla lista',[field('Nome della ruota',el('input',{id:'fn',value:'Ruota importata',maxLength:30,autocomplete:'off'})),field('Una voce per riga',el('textarea',{id:'fl',rows:8,placeholder:'Triangolo + armbar\nSolo sweep'}))]);
 const addW=(name,items,kind='g')=>{const w={id:uid(),name,kind,adv:true,items};S.w.push(w);S.cur=w.id};
 $('form').onsubmit=e=>{e.preventDefault();
  const n=$('fn').value.trim(),w=cur(),m=mode;if(!n)return $('err').textContent='Scrivi un nome.';
- if(m.t==='item'){const v={n,r:$('fr').value.trim(),c:$('fc').value,x:$('fx').checked};
-  act(m.id?'Voce aggiornata':'Voce aggiunta',()=>{const i=w.items.find(i=>i.id===m.id);if(i)Object.assign(i,v);else w.items.push({id:uid(),...v,on:live(w).length<MAX})})}
+ if(m.t==='item'){const v={n,c:$('fc').value,x:$('fx').checked,q:+$('fq').value},o=w.items.find(i=>i.id===m.id),free=MAX-live(w).filter(i=>i!==o).length;
+  if(o?.on&&(w.adv||!v.x)&&v.q>free)return $('err').textContent=`Massimo ${MAX} spicchi: ne restano ${free}.`;
+  act(m.id?'Voce aggiornata':'Voce aggiunta',()=>{const i=w.items.find(i=>i.id===m.id);if(i)Object.assign(i,v);else w.items.push({id:uid(),...v,on:v.q<=free})})}
  else if(m.t==='ren')act('Ruota rinominata',()=>w.name=n);
  else if(m.t==='new')act('Ruota creata: aggiungi le voci',()=>addW(n,[]));
  else{const L=$('fl').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p[0]).slice(0,100);
   if(L.length<2)return $('err').textContent='Servono almeno 2 righe.';
-  act(`Ruota creata con ${L.length} voci`,()=>addW(n,L.map(([a,r='',c='',x],k)=>({id:uid(),n:a.slice(0,40),r:r.slice(0,140),c:Object.hasOwn(CAT,c)?c:Object.keys(CAT)[k%6],x:x==='avanzata',on:k<MAX})),L.some(p=>['att','corpo','terra','dif'].includes(p[2]))?'w':'g'))}
+  act(`Ruota creata con ${L.length} voci`,()=>{addW(n,L.map(([a,...o],k)=>({id:uid(),n:a.slice(0,40),c:o.find(v=>Object.hasOwn(CAT,v))||Object.keys(CAT)[k%6],x:o.includes('avanzata'),q:+(o.find(v=>/^x[2-4]$/.test(v))||'x1')[1],on:false})),L.some(p=>p.some(v=>['att','corpo','terra','dif'].includes(v)))?'w':'g');let t=0;for(const i of cur().items)if(t+qty(i)<=MAX){i.on=true;t+=qty(i)}})}
  $('dlg').close()};
 $('dx').onclick=()=>$('dlg').close();
 $('del').onclick=()=>{const id=mode.id;$('dlg').close();act('Voce eliminata',()=>{const w=cur();w.items=w.items.filter(i=>i.id!==id)})};
 $('add').onclick=()=>openItem();$('ren').onclick=()=>openName('ren',cur().name);$('neww').onclick=()=>openName('new','');$('imp').onclick=openImp;
 $('shuf').onclick=()=>act('Voci mescolate',()=>{const a=cur().items;for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}});
-$('all').onclick=()=>act('Voci riattivate',()=>{const w=cur();w.adv=true;w.items.forEach((i,k)=>i.on=k<MAX)});
+$('all').onclick=()=>act('Voci riattivate',()=>{const w=cur();w.adv=true;let t=0;w.items.forEach(i=>{i.on=t+qty(i)<=MAX;if(i.on)t+=qty(i)})});
 $('reset').onclick=()=>{const w=cur();PRE[w.id]?act('Ruota ripristinata',()=>{S.w[S.w.indexOf(w)]=mk(w.id)}):act('Ruota eliminata',()=>{S.w=S.w.filter(x=>x!==w);S.cur='g15'})};
 $('dup').onclick=()=>act('Copia creata',()=>{const w=cur();addW((w.name+' copia').slice(0,30),w.items.map(i=>({...i,id:uid()})),w.kind);cur().adv=w.adv});
-$('adv').onchange=()=>{const w=cur();w.adv=$('adv').checked;if(live(w).length>MAX){w.adv=false;toast('Massimo '+MAX+' voci attive')}R=0;save();render()};
-$('copy').onclick=async()=>{const t=cur().items.map(i=>[i.n,i.r,i.c,...(i.x?['avanzata']:[])].map(s=>s.replace(/[|\n]/g,' ')).join(' | ')).join('\n');
+$('adv').onchange=()=>{const w=cur();w.adv=$('adv').checked;if(live(w).length>MAX){w.adv=false;toast('Massimo '+MAX+' spicchi sulla ruota')}R=0;save();render()};
+$('copy').onclick=async()=>{const t=cur().items.map(i=>[i.n,i.c,...(i.x?['avanzata']:[]),...(qty(i)>1?['x'+qty(i)]:[])].map(s=>s.replace(/[|\n]/g,' ')).join(' | ')).join('\n');
  try{await navigator.clipboard.writeText(t);toast('Lista copiata')}catch{openImp();$('dt').textContent='Copia questa lista';$('fl').value=t;$('fl').select()}};
 $('clr').onclick=()=>act('Cronologia svuotata',()=>S.hist=[]);
 $('snd').onchange=()=>{S.snd=$('snd').checked;save()};
